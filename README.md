@@ -2,6 +2,16 @@
 
 This Flutter package allows you to connect to FTMS (Fitness Machine Service) devices via Bluetooth Low Energy (BLE). It provides functions for scanning for available devices, connecting to a specific device, and reading data and status information from the device.
 
+## Supported Platforms
+
+This plugin supports the following platforms:
+- Android
+- iOS
+- Linux (via BlueZ)
+- macOS
+- Windows
+- Web
+
 ## Supported Devices
 
 | Device        | Implemented?         |
@@ -37,6 +47,25 @@ dependencies:
 ```
 
 Then, run `flutter pub get` to install the package.
+
+### Linux-specific Setup
+
+On Linux, Bluetooth access is managed at the system level through BlueZ (the official Linux Bluetooth stack). To use this plugin on Linux, you need to:
+
+1. **Add your user to the `bluetooth` group:**
+   ```bash
+   sudo usermod -a -G bluetooth $USER
+   ```
+
+2. **Log out and log back in** for the group changes to take effect.
+
+3. **Verify BlueZ is installed** (most Linux distributions include it by default):
+   ```bash
+   bluetoothctl --version
+   ```
+   You need BlueZ version 5.50 or higher.
+
+Note: On Linux, runtime permission requests (like Android/iOS) are not needed. The plugin automatically skips permission requests on Linux systems.
 
 ## Usage
 

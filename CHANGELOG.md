@@ -1,3 +1,9 @@
+## Unreleased
+
+- add Linux platform support via flutter_blue_plus_linux
+- add platform-aware permission handling (skip runtime permissions on Linux)
+- update documentation with Linux setup instructions
+
 ## 1.1.3
 
 - only scan for bluetooth devices with FTMS service

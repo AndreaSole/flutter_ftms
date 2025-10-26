@@ -1,10 +1,18 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class Bluetooth {
   static requestBluetoothPermissions() async {
+    // On Linux, Bluetooth permissions are managed at the system level
+    // User must be in the 'bluetooth' group to access Bluetooth devices
+    if (Platform.isLinux) {
+      print("Linux: Ensure user is in 'bluetooth' group");
+      return;
+    }
+
     print("requestPermissions");
     await [
       Permission.location,
