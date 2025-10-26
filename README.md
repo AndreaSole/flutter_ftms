@@ -9,8 +9,9 @@ This plugin supports the following platforms:
 - iOS
 - Linux (via BlueZ)
 - macOS
-- Windows
 - Web
+
+**Note on Windows:** Windows is not currently supported because `flutter_blue_plus` does not have native Windows support. Windows support would require migrating to `flutter_blue_plus_windows`, which is a separate package maintained by a third-party contributor.
 
 ## Supported Devices
 
